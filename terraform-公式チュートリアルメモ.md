@@ -94,3 +94,33 @@ resource "google_compute_instance" "vm_instance" {
 ```
 
 # 環境変数の読み込み方
+
+# コマンド
+## 初期化
+```bash
+terraform init
+```
+- terraform を初期化するためのコマンド
+- 新しいTerraformプロジェクトを開始する際や、既存のプロジェクトをチェックアウトした後などに最初に実行する
+
+## 設定を適用する
+```bash
+terraform apply
+```
+実行すると変更前後の差分が表示され、yesと入力するとGCPの設定に反映される
+
+## 確認
+```bash
+terraform plan
+```
+
+
+## フォーマット
+```bash
+terraform fmt
+```
+
+## 構文的に有効かを確認
+```bash
+terraform validate
+```
