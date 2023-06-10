@@ -67,6 +67,30 @@ resource "google_compute_network" "vpc_network" {
 - インフラストラクチャのコンポーネントを定義
 - ブロックの前にリソースタイプとリソース名の2つの文字列をもち、タイプのプレフィックスは、プロバイダの名前に対応する
   - リソースタイプは `google_compute_network`
-  - 名前は `vpc_network`
+  - `vpc_network`は terraform内部でリソースを一意に識別するための名前。terraform 設定ファイル内でそのリソースを参照するために使用される。
+  - `terraform-network` は実際のGCP上で表示される名前。GCP内で一意である必要がある
+
+詳細な設定はこんな感じでかけるよ（解説は割愛）
+```tf
+resource "google_compute_instance" "vm_instance" {
+  name         = "terraform-instance"
+  machine_type = "f1-micro"
+
+  boot_disk {
+    initialize_params {
+      image = "debian-cloud/debian-9"
+    }
+  }
+
+  network_interface {
+    network = "default"
+
+    access_config {
+      // Assign a public IP address
+    }
+  }
+}
+
+```
 
 # 環境変数の読み込み方
