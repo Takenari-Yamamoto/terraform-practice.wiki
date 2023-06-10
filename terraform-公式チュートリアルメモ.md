@@ -1,1 +1,72 @@
-## はじめに
+# GCP のサービスアカウントを作る
+
+# 基本の設定ファイルの書き方
+
+```tf
+terraform {
+  required_providers {
+    google = {
+      source  = "hashicorp/google"
+      version = "4.51.0"
+    }
+  }
+}
+
+provider "google" {
+  credentials = file("<NAME>.json")
+
+  project = "<PROJECT_ID>"
+  region  = "us-central1"
+  zone    = "us-central1-c"
+}
+
+resource "google_compute_network" "vpc_network" {
+  name = "terraform-network"
+}
+```
+
+## terraform
+```tf
+terraform {
+  required_providers {
+    google = {
+      source = "hashicorp/google"
+      version = "4.51.0"
+    }
+  }
+}
+```
+- terraform の設定が含まれる
+- Terraformがインフラのプロビジョニングに使用する必須プロバイダが含まれています。
+- 各プロバイダーについて、source属性はオプションのホスト名、名前空間、プロバイダーの種類を定義します。TerraformはデフォルトでTerraform Registryからプロバイダをインストールします。
+- 構成例では、googleプロバイダのソースはhashicorp/googleと定義されており、これはregistry.terraform.io/hashicorp/googleの略記となっています
+- required_providersブロックで、各プロバイダーのバージョン制約を定義することができる
+- version属性はオプションですが、プロバイダのバージョンを強制するために使用することが推奨される　（Terraformは常に最新バージョンのプロバイダを使用することになり、壊れるような変更をもたらす可能性があります）
+
+## Provider 
+```tf
+provider "google" {
+  credentials = file("<NAME>.json")
+
+  project = "<PROJECT_ID>"
+  region  = "us-central1"
+  zone    = "us-central1-c"
+}
+```
+- providerブロックは、指定されたプロバイダ（この場合はgoogle）を設定する。
+- プロバイダとは、Terraformがリソースを作成・管理するために使用するプラグインのことです。
+- Terraformの設定に複数のプロバイダブロックを定義して、異なるプロバイダのリソースを管理することができます。
+
+## Resource
+```tf
+resource "google_compute_network" "vpc_network" {
+  name = "terraform-network"
+}
+```
+- 仮想マシン、ストレージアカウント、ネットワーク、データベース、その他のクラウドサービスなど、クラウドプロバイダーが提供する任意のサービスやエンティティのこと
+- インフラストラクチャのコンポーネントを定義
+- ブロックの前にリソースタイプとリソース名の2つの文字列をもち、タイプのプレフィックスは、プロバイダの名前に対応する
+  - リソースタイプは `google_compute_network`
+  - 名前は `vpc_network`
+
+# 環境変数の読み込み方
