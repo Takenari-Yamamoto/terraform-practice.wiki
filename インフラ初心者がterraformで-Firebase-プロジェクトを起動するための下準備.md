@@ -18,3 +18,8 @@ https://firebase.google.com/docs/projects/terraform/get-started?hl=ja
 
 Firebase の環境構築を Terraform で自動化する.   
 https://zenn.dev/aldagram_tech/articles/54729ac3954484
+
+## Todo
+-　terraform 公式チュートリアルやる
+- Firebase の公式にある terraform の項目をやる
+- 既存の Firebase プロジェクトを terraform でコード化する方法
