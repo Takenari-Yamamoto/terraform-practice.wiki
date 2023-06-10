@@ -127,3 +127,7 @@ terraform fmt
 ```bash
 terraform validate
 ```
+
+# terraform.tfstate
+- 適用されたファイルは`terraform.tfstate` というファイルにデータを書き込んでいる。
+- Terraformはこのファイルに管理しているリソースのIDやプロパティを保存し、今後リソースを更新したり破棄したりできるようにします
