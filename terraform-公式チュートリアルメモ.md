@@ -93,8 +93,6 @@ resource "google_compute_instance" "vm_instance" {
 
 ```
 
-# 環境変数の読み込み方
-
 # コマンド
 ## 初期化
 ```bash
@@ -128,6 +126,54 @@ terraform fmt
 terraform validate
 ```
 
+## 削除
+```bash
+terraform destroy
+```
+
 # terraform.tfstate
 - 適用されたファイルは`terraform.tfstate` というファイルにデータを書き込んでいる。
 - Terraformはこのファイルに管理しているリソースのIDやプロパティを保存し、今後リソースを更新したり破棄したりできるようにします
+
+# 環境変数
+## variable.tf
+環境変数定義用のファイル （`variable.tf`） を作成。（名前はなんでも良いです）
+
+```tf
+variable "project" { }
+
+variable "credentials_file" { }
+
+variable "region" {
+  default = "us-central1"
+}
+
+variable "zone" {
+  default = "us-central1-c"
+}
+```
+
+変数は var をつけることで参照できます。
+```tf
+provider "google" {
+  credentials = file(var.credentials_file)
+
+  project = var.project
+  region  = var.region
+  zone    = var.zone
+}
+```
+
+## terraform.tfvars
+- `.tfvars` 拡張子のファイルを作成し、そこに変数をまとめることも可能。実行時に自動的に読み込んでくれる。
+- variable型の値をセットするために使われる
+- `.gitignore` に含める
+
+```tf
+project                  = "<PROJECT_ID>"
+credentials_file         = "<FILE>"
+```
+
+`variable.tf` と `terraform.tfvars` の違いは下記ブログに書いてた。
+
+https://cloudnized.com/2022/11/21/verbalize_difference_between_variables-tf_and_terraform-tfvars/
