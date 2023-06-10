@@ -177,3 +177,5 @@ credentials_file         = "<FILE>"
 `variable.tf` と `terraform.tfvars` の違いは下記ブログに書いてた。
 
 https://cloudnized.com/2022/11/21/verbalize_difference_between_variables-tf_and_terraform-tfvars/
+
+# Outputs
